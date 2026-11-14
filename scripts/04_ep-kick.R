@@ -125,7 +125,7 @@ predict_kick_ep <- function(kick_model, newdata, miss_lookup, miss_method = "smo
 
 # Load in Penalty Estimated Success Prob
 
-kick_data <- read.csv("data/Goal kicking data.csv")
+kick_data <- read.csv("data/Goal kicking data.csv.gz")
 
 # Defining Variables
 
@@ -331,7 +331,7 @@ ggsave("plots/cross_section_angle_plot.png", cross_section_angle_plot,
 ### Expected Points of a Miss ###
 #################################
 
-phase_data_restarts = read_csv("data/phase_2018-19.csv")
+phase_data_restarts = read_csv("data/phase_2018-19.csv.gz")
 
 phase_data_restarts <- phase_data_restarts %>%
   mutate(

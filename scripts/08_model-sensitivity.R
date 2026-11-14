@@ -1,4 +1,15 @@
 #!/usr/bin/env Rscript
+# Added by the 2026-08-27 inactive-project compression migration.
+.codex_write_csv_gz <- function(x, file = "", ...) {
+  if (is.character(file) && length(file) == 1L && grepl("\\.gz$", file, ignore.case = TRUE)) {
+    con <- gzfile(file, open = "wt")
+    on.exit(close(con), add = TRUE)
+    utils::write.csv(x, file = con, ...)
+  } else {
+    utils::write.csv(x, file = file, ...)
+  }
+}
+
 
 # run from project root
 suppressPackageStartupMessages({
@@ -70,7 +81,7 @@ sample_one_per_run <- function(df) {
 ### LINEOUT DATA PREP    ###
 ############################
 
-phase_raw <- read_csv("data/phase_2018-19.csv", show_col_types = FALSE)
+phase_raw <- read_csv("data/phase_2018-19.csv.gz", show_col_types = FALSE)
 
 phase_points <- phase_raw %>%
   mutate(
@@ -378,7 +389,7 @@ lineout_ep_sensitivity <- bind_rows(lapply(lineout_fits, function(model_obj) {
 ### KICK MODEL CHECKS    ###
 ############################
 
-kick_data <- read.csv("data/Goal kicking data.csv") %>%
+kick_data <- read.csv("data/Goal kicking data.csv.gz") %>%
   rename(x = X1.Metres) %>%
   mutate(
     y = 100 - Y1.Metres
@@ -484,12 +495,12 @@ model_sensitivity <- bind_rows(
   ) %>%
   select(-model_order)
 
-write.csv(lineout_cv_raw, "data/lineout_model_sensitivity_folds.csv", row.names = FALSE)
-write.csv(kick_cv_raw, "data/kick_model_sensitivity_folds.csv", row.names = FALSE)
-write.csv(model_sensitivity, "data/model_sensitivity_summary.csv", row.names = FALSE)
-write.csv(lineout_ep_sensitivity, "data/lineout_model_ep_sensitivity.csv", row.names = FALSE)
-write.csv(kick_fits, "data/kick_model_marker_sensitivity.csv", row.names = FALSE)
-write.csv(winpct_prior_sensitivity, "data/winpct_prior_sensitivity.csv", row.names = FALSE)
+.codex_write_csv_gz(lineout_cv_raw, "data/lineout_model_sensitivity_folds.csv.gz", row.names = FALSE)
+.codex_write_csv_gz(kick_cv_raw, "data/kick_model_sensitivity_folds.csv.gz", row.names = FALSE)
+.codex_write_csv_gz(model_sensitivity, "data/model_sensitivity_summary.csv.gz", row.names = FALSE)
+.codex_write_csv_gz(lineout_ep_sensitivity, "data/lineout_model_ep_sensitivity.csv.gz", row.names = FALSE)
+.codex_write_csv_gz(kick_fits, "data/kick_model_marker_sensitivity.csv.gz", row.names = FALSE)
+.codex_write_csv_gz(winpct_prior_sensitivity, "data/winpct_prior_sensitivity.csv.gz", row.names = FALSE)
 
 table_rows <- apply(model_sensitivity, 1, function(r) {
   sprintf(
@@ -572,9 +583,9 @@ print(model_sensitivity)
 cat("\nWinPct prior sensitivity:\n")
 print(winpct_prior_sensitivity)
 cat("\nWrote:\n")
-cat("- data/model_sensitivity_summary.csv\n")
-cat("- data/lineout_model_ep_sensitivity.csv\n")
-cat("- data/kick_model_marker_sensitivity.csv\n")
-cat("- data/winpct_prior_sensitivity.csv\n")
+cat("- data/model_sensitivity_summary.csv.gz\n")
+cat("- data/lineout_model_ep_sensitivity.csv.gz\n")
+cat("- data/kick_model_marker_sensitivity.csv.gz\n")
+cat("- data/winpct_prior_sensitivity.csv.gz\n")
 cat("- paper/appendix_model_sensitivity.tex\n")
 cat("- paper/appendix_winpct_prior_sensitivity.tex\n")

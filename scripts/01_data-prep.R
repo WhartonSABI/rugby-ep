@@ -27,7 +27,7 @@ winpct_prior_games <- 2
 #######################
 
 # run from project root
-phase_data = read_csv("data/phase_2018-19.csv")
+phase_data = read_csv("data/phase_2018-19.csv.gz")
 # preview data
 head(phase_data)
 

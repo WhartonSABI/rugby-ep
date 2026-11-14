@@ -1,4 +1,15 @@
 #!/usr/bin/env Rscript
+# Added by the 2026-08-27 inactive-project compression migration.
+.codex_write_csv_gz <- function(x, file = "", ...) {
+  if (is.character(file) && length(file) == 1L && grepl("\\.gz$", file, ignore.case = TRUE)) {
+    con <- gzfile(file, open = "wt")
+    on.exit(close(con), add = TRUE)
+    utils::write.csv(x, file = con, ...)
+  } else {
+    utils::write.csv(x, file = file, ...)
+  }
+}
+
 
 # run from project root; depends on 05_decisions.R
 source("scripts/05_decisions.R")
@@ -43,7 +54,7 @@ dead_on_y_vals <- seq(5, 65, by = 1)
 
 # case-study penalties used in the all-decisions table
 case_study_data <- readr::read_csv(
-  "data/All Blacks vs South Africa Game Sep 16th.csv",
+  "data/All Blacks vs South Africa Game Sep 16th.csv.gz",
   show_col_types = FALSE
 ) %>%
   rename(
@@ -372,12 +383,12 @@ boot_outputs <- list(
 )
 
 saveRDS(boot_outputs, "data/decision_bootstrap.rds")
-write.csv(component_summary, "data/decision_bootstrap_primary_summary.csv", row.names = FALSE)
-write.csv(component_summary, "data/decision_bootstrap_marker_summary.csv", row.names = FALSE)
-write.csv(shift_summary, "data/decision_bootstrap_shift_summary.csv", row.names = FALSE)
-write.csv(kick_dead_on_summary, "data/kick_attempt_dead_on_bootstrap_summary.csv", row.names = FALSE)
-write.csv(case_all_penalties_bootstrap, "data/case_study_all_penalties_bootstrap_summary.csv", row.names = FALSE)
-write.csv(case_summary_metrics_bootstrap, "data/case_study_summary_metrics_bootstrap.csv", row.names = FALSE)
+.codex_write_csv_gz(component_summary, "data/decision_bootstrap_primary_summary.csv.gz", row.names = FALSE)
+.codex_write_csv_gz(component_summary, "data/decision_bootstrap_marker_summary.csv.gz", row.names = FALSE)
+.codex_write_csv_gz(shift_summary, "data/decision_bootstrap_shift_summary.csv.gz", row.names = FALSE)
+.codex_write_csv_gz(kick_dead_on_summary, "data/kick_attempt_dead_on_bootstrap_summary.csv.gz", row.names = FALSE)
+.codex_write_csv_gz(case_all_penalties_bootstrap, "data/case_study_all_penalties_bootstrap_summary.csv.gz", row.names = FALSE)
+.codex_write_csv_gz(case_summary_metrics_bootstrap, "data/case_study_summary_metrics_bootstrap.csv.gz", row.names = FALSE)
 
 # Plot 1: kick-attempt EP uncertainty vs dead-center distance
 kick_dead_on_point <- tibble(

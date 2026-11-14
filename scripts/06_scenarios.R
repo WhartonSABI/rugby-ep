@@ -157,7 +157,7 @@ ggsave("plots/good_team.png", good_team,
 ### SOUTH AFRICA VS. NEW ZEALAND ###
 ####################################
 
-sep_game_data_csv = read_csv("data/All Blacks vs South Africa Game Sep 16th.csv")
+sep_game_data_csv = read_csv("data/All Blacks vs South Africa Game Sep 16th.csv.gz")
 
 # align game coordinates with model grid
 sep_game_data_csv <- sep_game_data_csv %>%
